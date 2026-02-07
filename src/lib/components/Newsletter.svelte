@@ -1,68 +1,35 @@
 <script>
-    import { user } from '$lib/store';
-    export let show = false;
-    let firstName = "";
-    let lastName = "";
-    let email = "";
-    let state = "";
-    let country = "";
-    let grade = "";
-    let school = "";
-
-    async function setAction() {
-        user.update((u) => (u = false));
-        if (firstName == "" || lastName == "" || email == "" || grade == "" | !email.match(/^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/)) {
-            alert("Please fill out all required fields");
-            return;
-        } else {
-            let formData = new FormData();
-
-            formData.append('FNAME', firstName);
-            formData.append('LNAME', lastName);
-            formData.append('EMAIL', email);
-            formData.append('GRADE', grade);
-            formData.append('COUNTRY', country);
-            formData.append('STATE', state);
-            formData.append('SCHOOL', school);
-
-            await fetch("https://mustangmath.us14.list-manage.com/subscribe/post?u=c80101147f7690b2cd88056c7&amp;id=10f0771adf&amp;f_id=007a87e0f0",
-                {
-                    body: formData,
-                    method: "post",
-                    mode: 'no-cors'
-                }
-            );
-            show = !show;
-            alert("Subscribed!");
-        }
-    }
+  export let show = false;
 </script>
 
 {#if show}
-<div class="surround">
-<div class="form">
-<!-- Begin Mailchimp Signup Form -->
-    <link href="//cdn-images.mailchimp.com/embedcode/classic-071822.css" rel="stylesheet" type="text/css">
-    <div id="mc_embed_signup">
-        <div style="position: absolute; top: 10px; right: 10px;"><i class="fa-solid fa-x" style="color: gray;cursor:pointer;" on:click={() => {show = !show; user.update((u) => (u = false));}}></i></div>
-        <form id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank" novalidate>
-            <div id="mc_embed_signup_scroll">
-            <div>
-                <h2 style="margin: 0; padding:0;"><strong>Join Mustang Math's Mailing List!</strong></h2>
-                <br />
-                <p style="margin: 0; padding:0;">Our Emails include a lot of information about our various classes, competitions, and events. Sign up to stay tuned about dates and deadlines!</p>
-                <br />
-            </div>
-    <div class="mc-field-group">
-        <label for="mce-FNAME">First Name <span class="asterisk">*</span></label>
-        <input type="text" bind:value={firstName} name="FNAME" class="" id="mce-FNAME" required>
-        <span id="mce-FNAME-HELPERTEXT" class="helper_text"></span>
+<div class="modal-backdrop" on:click={() => (show = false)}>
+  <div class="modal-content" on:click|stopPropagation>
+<div class="sib-form" style="text-align: center;
+         background-color: #EFF2F7;                                 ">
+  <div id="sib-form-container" class="sib-form-container">
+    <div id="error-message" class="sib-form-message-panel" style="font-size:16px; text-align:left; font-family:Helvetica, sans-serif; color:#661d1d; background-color:#ffeded; border-radius:3px; border-color:#ff4949;max-width:540px;">
+      <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
+        <svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon">
+          <path d="M256 40c118.621 0 216 96.075 216 216 0 119.291-96.61 216-216 216-119.244 0-216-96.562-216-216 0-119.203 96.602-216 216-216m0-32C119.043 8 8 119.083 8 256c0 136.997 111.043 248 248 248s248-111.003 248-248C504 119.083 392.957 8 256 8zm-11.49 120h22.979c6.823 0 12.274 5.682 11.99 12.5l-7 168c-.268 6.428-5.556 11.5-11.99 11.5h-8.979c-6.433 0-11.722-5.073-11.99-11.5l-7-168c-.283-6.818 5.167-12.5 11.99-12.5zM256 340c-15.464 0-28 12.536-28 28s12.536 28 28 28 28-12.536 28-28-12.536-28-28-28z" />
+        </svg>
+        <span class="sib-form-message-panel__inner-text">
+                          Your subscription could not be saved. Please try again.
+                      </span>
+      </div>
     </div>
-    <div class="mc-field-group">
-        <label for="mce-LNAME">Last Name <span class="asterisk">*</span></label>
-        <input type="text" bind:value={lastName} name="LNAME" class="" id="mce-LNAME">
-        <span id="mce-LNAME-HELPERTEXT" class="helper_text"></span>
+    <div></div>
+    <div id="success-message" class="sib-form-message-panel" style="font-size:16px; text-align:left; font-family:Helvetica, sans-serif; color:#085229; background-color:#e7faf0; border-radius:3px; border-color:#13ce66;max-width:540px;">
+      <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
+        <svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon">
+          <path d="M256 8C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.033 248-248S392.967 8 256 8zm0 464c-118.664 0-216-96.055-216-216 0-118.663 96.055-216 216-216 118.664 0 216 96.055 216 216 0 118.663-96.055 216-216 216zm141.63-274.961L217.15 376.071c-4.705 4.667-12.303 4.637-16.97-.068l-85.878-86.572c-4.667-4.705-4.637-12.303.068-16.97l8.52-8.451c4.705-4.667 12.303-4.637 16.97.068l68.976 69.533 163.441-162.13c4.705-4.667 12.303-4.637 16.97.068l8.451 8.52c4.668 4.705 4.637 12.303-.068 16.97z" />
+        </svg>
+        <span class="sib-form-message-panel__inner-text">
+                          Your subscription has been successful.
+                      </span>
+      </div>
     </div>
+<<<<<<< Updated upstream
     <div class="mc-field-group">
         <label for="mce-EMAIL">Email Address <span class="asterisk">*</span>
     </label>
@@ -370,95 +337,129 @@
             <div class="clear foot">
                 <input on:click={setAction} value="Subscribe" name="subscribe" id="mc-embedded-subscribe" class="button"/>
             </div>
+=======
+    <div></div>
+    <div id="sib-container" class="sib-container--large sib-container--vertical" style="text-align:center; background-color:rgba(255,255,255,1); max-width:540px; border-radius:3px; border-width:1px; border-color:#C0CCD9; border-style:solid; direction:ltr">
+      <form id="sib-form" method="POST" action="https://994390c8.sibforms.com/serve/MUIFAEPir3X4mt8iJRknhC5E7QPgA74TS7llZRT4tlmzlrjVDZZzJApiA3rdNGNpEaiG08cehNd7sbvGi0XhWQVYJkyWyDXvpYMmGqHxxant8eFqUxHD_laiG2cKxGD3Nro_xsBt-J6vxSk-XDV-HHmz8EXhL3n3KKEIecxCjcCYBN8hQJRE-w-zgLIc1EXt3LsuaUUfXx4ZX2Se2g==" data-type="subscription">
+        <div style="padding: 8px 0;">
+          <div class="sib-form-block" style="font-size:32px; text-align:left; font-weight:700; font-family:Futura, sans-serif; color:#006c73; background-color:transparent; text-align:left">
+            <p>Join Mustang Math's Mailing List!</p>
+          </div>
+>>>>>>> Stashed changes
         </div>
+        <div style="padding: 8px 0;">
+          <div class="sib-form-block" style="font-size:16px; text-align:left; font-family:Futura, sans-serif; color:#3C4858; background-color:transparent; text-align:left">
+            <div class="sib-text-form-block">
+              <p>Our emails include notifications about free seminars, tournaments, and classes. Unsubscribe anytime!</p>
+            </div>
+          </div>
+        </div>
+        <div style="padding: 8px 0;">
+          <div class="sib-input sib-form-block">
+            <div class="form__entry entry_block">
+              <div class="form__label-row ">
+                <label class="entry__label" style="font-weight: 700; text-align:left; font-size:16px; text-align:left; font-weight:700; font-family:Helvetica, sans-serif; color:#3c4858;" for="FIRSTNAME" data-required="*">First Name</label>
+
+                <div class="entry__field">
+                  <input class="input " maxlength="200" type="text" id="FIRSTNAME" name="FIRSTNAME" autocomplete="off" placeholder="FIRSTNAME" data-required="true" required />
+                </div>
+              </div>
+
+              <label class="entry__error entry__error--primary" style="font-size:16px; text-align:left; font-family:Helvetica, sans-serif; color:#661d1d; background-color:#ffeded; border-radius:3px; border-color:#ff4949;">
+              </label>
+            </div>
+          </div>
+        </div>
+        <div style="padding: 8px 0;">
+          <div class="sib-input sib-form-block">
+            <div class="form__entry entry_block">
+              <div class="form__label-row ">
+                <label class="entry__label" style="font-weight: 700; text-align:left; font-size:16px; text-align:left; font-weight:700; font-family:Helvetica, sans-serif; color:#3c4858;" for="LASTNAME" data-required="*">Last Name</label>
+
+                <div class="entry__field">
+                  <input class="input " maxlength="200" type="text" id="LASTNAME" name="LASTNAME" autocomplete="off" placeholder="LASTNAME" data-required="true" required />
+                </div>
+              </div>
+
+              <label class="entry__error entry__error--primary" style="font-size:16px; text-align:left; font-family:Helvetica, sans-serif; color:#661d1d; background-color:#ffeded; border-radius:3px; border-color:#ff4949;">
+              </label>
+            </div>
+          </div>
+        </div>
+        <div style="padding: 8px 0;">
+          <div class="sib-input sib-form-block">
+            <div class="form__entry entry_block">
+              <div class="form__label-row ">
+                <label class="entry__label" style="font-weight: 700; text-align:left; font-size:16px; text-align:left; font-weight:700; font-family:Helvetica, sans-serif; color:#3c4858;" for="EMAIL" data-required="*">Email Address</label>
+
+                <div class="entry__field">
+                  <input class="input " type="text" id="EMAIL" name="EMAIL" autocomplete="off" placeholder="EMAIL" data-required="true" required />
+                </div>
+              </div>
+
+              <label class="entry__error entry__error--primary" style="font-size:16px; text-align:left; font-family:Helvetica, sans-serif; color:#661d1d; background-color:#ffeded; border-radius:3px; border-color:#ff4949;">
+              </label>
+            </div>
+          </div>
+        </div>
+        <div style="padding: 8px 0;">
+          <div class="sib-input sib-form-block">
+            <div class="form__entry entry_block">
+              <div class="form__label-row ">
+                <label class="entry__label" style="font-weight: 700; text-align:left; font-size:16px; text-align:left; font-weight:700; font-family:Helvetica, sans-serif; color:#3c4858;" for="GRADE_2526">Student Grade (2025-26)</label>
+                <div class="entry__field">
+                  <input maxlength="200" type="text" data-numeric="true" class="input " id="GRADE_2526" name="GRADE_2526" autocomplete="off" placeholder="GRADE_2526" />
+                </div>
+              </div>
+              <label class="entry__error entry__error--primary" style="font-size:16px; text-align:left; font-family:Helvetica, sans-serif; color:#661d1d; background-color:#ffeded; border-radius:3px; border-color:#ff4949;">
+              </label>
+            </div>
+          </div>
+        </div>
+        <div style="padding: 8px 0;">
+          <div class="g-recaptcha-v3" data-sitekey="6Ldq5WMsAAAAAJdJBPXKyPjuCDPqBQtnNiumG1dc" style="display: none"></div>
+        </div>
+        <div style="padding: 8px 0;">
+          <div class="sib-form-block" style="text-align: left">
+            <button class="sib-form-block__button sib-form-block__button-with-loader" style="font-size:16px; text-align:left; font-weight:700; font-family:Helvetica, sans-serif; color:#ffffff; background-color:#65c083; border-radius:20px; border-width:0px;" form="sib-form" type="submit">
+              <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512" style="">
+                <path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z" />
+              </svg>
+              SUBSCRIBE
+            </button>
+          </div>
+        </div>
+
+        <input type="text" name="email_address_check" value="" class="input--hidden">
+        <input type="hidden" name="locale" value="en">
+      </form>
     </div>
-    </div>
-    </form>
-    </div>
+  </div>
 </div>
+  </div>
 </div>
 {/if}
 
 <style>
-    .surround {
-        background-color: rgba(0, 0, 0, 0.4);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: fixed;
-        top: 0px;
-        width: 100%;
-        height: 100vh !important;
-        z-index: 100;
-    }
+  .modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
 
-    #mc_embed_signup{
-        background:#fff; 
-        clear:left;
-        width: 400px;
-        padding: 5px;
-        padding-right: 10px;
-        border-radius: 15px;
-        position: relative;
-        grid-template-columns: 4fr;
-    }
-
-    @media only screen and (max-width: 450px) {
-        #mc_embed_signup {
-            width: 300px;
-        }
-    }
-
-    @media only screen and (max-width: 350px) {
-        #mc_embed_signup {
-            width: 90%;
-        }
-    }
-
-    #mc_embed_signup .foot {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .button {
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 4px !important;
-        border-radius: 50px !important;
-        background-color: #2c9c39 !important;
-    }
-
-    .button:hover {
-        background-color: #34b543 !important;
-    }
-
-    #mc_embed_signup_scroll {
-        margin: 0 !important;
-        width: 100%;
-        height: 400px;
-        overflow-y: scroll;
-        padding: 0 !important;
-    }
-
-    #mc_embed_signup .mc-field-group select,
-    #mc_embed_signup .mc-field-group input {
-        border: 1px solid rgb(199, 199, 199);
-        outline: none;
-        border-radius: 50px;
-        width: 98% !important;
-        color: rgb(95, 95, 95);
-        font-size: 15px;
-        padding: 10px 0px 10px 7px !important;
-    }
-
-    #mc_embed_signup .mc-field-group select {
-        width: 100% !important;
-    }
-
-    #mc_embed_signup .mc-field-group select:focus,
-    #mc_embed_signup .mc-field-group input:focus {
-        border: 1px solid green;
-        outline: none;
-    }
+  .modal-content {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
 </style>

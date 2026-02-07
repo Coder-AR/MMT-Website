@@ -34,7 +34,9 @@
 
 	<main>
 		<slot />
-		<Newsletter show={show} />
+		{#if $page.url.pathname === '/'}
+			<Newsletter show={show} />
+		{/if}
 	</main>
 
 	<footer>

@@ -1,8 +1,13 @@
 <script>
     import Heading from "$lib/components/Heading.svelte";
+<<<<<<< Updated upstream
     import Newsletter from "$lib/components/Newsletter.svelte";
     import {fly, slide, blur, fade, scale} from "svelte/transition";
     import { elasticIn, quintOut } from 'svelte/easing';
+=======
+    import { fly, slide, blur, fade } from "svelte/transition";
+    import { quintOut } from 'svelte/easing';
+>>>>>>> Stashed changes
     import { onMount } from "svelte";
     import PanelBox from "$lib/components/PanelBox.svelte";
     import AnimatedElement from "$lib/components/AnimatedElement.svelte";
@@ -56,7 +61,6 @@ bind:innerHeight={windowHeight} />
     <title>Mustang Math</title>
 </svelte:head>
 
-<Newsletter {show} />
 <div class="outside" style="height: 100vh;">
     <div class="header flex">
         {#if windowWidth > 0} <!--windowWidth < 860}-->
